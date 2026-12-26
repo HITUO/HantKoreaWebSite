@@ -44,7 +44,8 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    const ipHash = await hash((env.RATE_LIMIT_SALT || "hantkorea-guestbook") + ":" + ip);
+    if (!env.RATE_LIMIT_SALT) return json({ ok: false, error: "留言服务尚未完成安全配置，请稍后再来。" }, 503);
+    const ipHash = await hash(env.RATE_LIMIT_SALT + ":" + ip);
     const recent = await env.DB.prepare("SELECT COUNT(*) AS total FROM rate_limits WHERE ip_hash = ? AND created_at > datetime('now', '-10 minutes')").bind(ipHash).first();
     if (Number(recent?.total || 0) >= 3) return json({ ok: false, error: "提交太频繁，请 10 分钟后再试。" }, 429);
     await env.DB.batch([
