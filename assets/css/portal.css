@@ -47,3 +47,34 @@
 .luogu-dashboard .hint{font-size:13px;color:var(--muted);line-height:1.8}
 @media(max-width:760px){.luogu-dashboard .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.luogu-dashboard .form-grid{grid-template-columns:1fr}.luogu-dashboard .form-grid .wide{grid-column:auto}}
 @media(max-width:520px){.luogu-dashboard .stat-grid{grid-template-columns:1fr}.luogu-dashboard .problem{grid-template-columns:1fr}.luogu-dashboard .topic-grid{grid-template-columns:1fr 1fr}.luogu-dashboard .bar-row{grid-template-columns:86px 1fr 28px}}
+
+
+/* Public guestbook */
+.guestbook-page{padding-bottom:20px}.guestbook-status{display:flex;align-items:center;gap:9px;margin-top:22px;color:#9fb3c8;font-size:13px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#66e5b0;box-shadow:0 0 12px rgba(102,229,176,.7)}
+.status-separator{color:#53667e}.guestbook-layout{display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);gap:18px;align-items:start}
+.guestbook-panel,.guestbook-feed-panel{padding:23px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(18,28,42,.96),rgba(10,16,26,.96))}
+.guestbook-panel-head,.feed-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.guestbook-panel h2,.guestbook-feed-panel h2{font-size:22px;margin:5px 0 0}.panel-mark{font-size:30px;font-weight:850;color:rgba(123,229,237,.24)}
+.guestbook-form{display:grid;gap:14px;margin-top:22px}.guestbook-form label,.admin-login label{display:grid;gap:7px;color:#c6d5e7;font-size:14px;font-weight:650}
+.guestbook-form input,.guestbook-form textarea,.admin-login input{width:100%;padding:12px 13px;color:var(--ink);background:#080f19;border:1px solid var(--line);border-radius:7px;outline:none;font:inherit;font-weight:400}
+.guestbook-form input:focus,.guestbook-form textarea:focus,.admin-login input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(123,229,237,.1)}
+.guestbook-form textarea{resize:vertical;min-height:125px}.form-meta{display:flex;justify-content:space-between;gap:12px;color:#8295ac;font-size:12px}
+.submit-message{justify-content:center;cursor:pointer}.submit-message:disabled{opacity:.6;cursor:wait}
+.form-feedback{margin:0;color:#91a6bc;font-size:12px}.form-feedback.is-error,.is-error{color:#ffaaa8}
+.honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.feed-note{margin:12px 0 17px;color:#8498af;font-size:12px}.comment-list{display:grid;gap:11px}
+.comment-card{padding:16px;border:1px solid var(--line);border-radius:9px;background:rgba(8,15,25,.72);min-width:0}
+.comment-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.comment-identity{display:flex;align-items:center;gap:9px;min-width:0}
+.comment-avatar{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#183b4c,#30365c);color:#9cebf0;font-weight:800}
+.comment-identity strong{font-size:14px;overflow-wrap:anywhere}.comment-top time{font-size:11px;color:#71849b;white-space:nowrap}
+.comment-content{margin:13px 0 0;color:#d1ddeb;font-size:14px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.owner-reply{margin-top:13px;padding:12px 13px;border-left:2px solid var(--cyan);background:rgba(123,229,237,.06);border-radius:0 7px 7px 0}
+.owner-reply strong{font-size:12px;color:var(--cyan)}.owner-reply p{margin:5px 0 0;color:#c0d0df;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-area{margin-top:22px;margin-bottom:45px}.admin-details{border:1px solid var(--line);border-radius:9px;background:rgba(16,25,38,.7);padding:14px 17px}
+.admin-details summary{cursor:pointer;color:#9db1c8;font-size:13px}.admin-box{padding-top:12px}.admin-login{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-top:14px}
+.admin-login label{flex:1;min-width:200px}.admin-login input{margin-top:0}.admin-comment-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.quiet-action{border:1px solid var(--line);border-radius:7px;padding:8px 12px;background:#111d2b;color:#d9e8f7;font:inherit;font-size:12px;cursor:pointer}
+.quiet-action.danger{color:#ffb4b4;border-color:rgba(255,120,120,.25)}
+@media(max-width:760px){.guestbook-layout{grid-template-columns:1fr}.guestbook-panel,.guestbook-feed-panel{padding:18px}}
+@media(max-width:520px){.comment-top{align-items:flex-start;flex-direction:column;gap:5px}.guestbook-status{flex-wrap:wrap}.admin-login{align-items:stretch;flex-direction:column}}

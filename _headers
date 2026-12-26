@@ -12,3 +12,6 @@
   Cache-Control: public, max-age=0, must-revalidate
 /notes/*
   Cache-Control: public, max-age=0, must-revalidate
+
+/api/*
+  Cache-Control: no-store

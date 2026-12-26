@@ -59,3 +59,16 @@ HantKorea 的个人作品集与学习门户，使用原生 HTML、CSS、JavaScri
 - SKYBOUND 是用于编程学习与娱乐的简化飞行模拟器，不是经认证的飞行训练设备。
 - 网站不虚构邮箱、学校、年龄或个人经历。
 - MIT License 保留原样。
+
+
+## Public guestbook (Cloudflare Pages Functions + D1)
+
+- Public page: `/guestbook/`; comments are shared by all visitors and refresh automatically about every 8 seconds.
+- API functions: `functions/api/guestbook.js` and `functions/api/guestbook/manage.js`.
+- Database schema: run `functions/schema.sql` once in the Cloudflare D1 Console.
+- In Cloudflare Pages, add a D1 binding named `DB` pointing to that database.
+- Add these Pages environment variables/secrets:
+  - `ADMIN_TOKEN`: a long random secret used for owner replies and moderation (secret).
+  - `RATE_LIMIT_SALT`: a separate random secret used to hash visitor IPs before rate-limit records are stored (secret).
+- The public API limits each IP hash to 3 posts per 10 minutes, uses a hidden honeypot field, validates input lengths, and stores only a salted hash for rate limiting. Comment text is rendered as text, never injected as HTML.
+- Until the D1 binding and secrets are configured, the public form reports that the service is not yet configured; the rest of the static site remains available.
