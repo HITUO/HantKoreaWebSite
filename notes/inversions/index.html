@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>逆序对：离散化与树状数组 — HantKorea</title><meta name="description" content="C++ 逆序对算法笔记：逆序对定义、离散化、树状数组统计与归并排序。"><link rel="canonical" href="https://hantkorea.pages.dev/notes/inversions/"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/css/portal.css"><script src="/assets/js/portal.js" defer></script></head><body><header class="site-header"><div class="header-inner"><a class="brand" href="/">HANT<span>.</span>KOREA</a><nav class="nav"><a href="/projects/">项目</a><a href="/notes/" aria-current="page">C++ 学习</a><a href="/#github">GitHub</a></nav><div class="head-actions"><button class="lang">EN</button><button class="menu" aria-label="打开菜单" aria-expanded="false">☰</button></div></div></header><main class="shell"><section class="page-hero"><div class="breadcrumbs"><a href="/">首页</a> / <a href="/notes/">学习笔记</a> / 逆序对</div><div class="kicker"><b>COUNTING</b> FENWICK TREE</div><h1 class="page-title">逆序对：离散化 + 树状数组<span class="gradient">.</span></h1><p class="lead">把前面有多少个数比当前数大，转化成前缀计数问题。</p></section><section class="section prose"><h2>1. 定义</h2><p>对于数组 a，若 i &lt; j 且 a[i] &gt; a[j]，则数对 (i,j) 是一个逆序对。目标是统计这样的数对数量。</p><h2>2. 从左向右扫描</h2><p>处理到位置 j 时，前面已经出现的元素都满足下标小于 j。因此只需统计前面有多少个值大于当前值 a[j]。若已处理元素总数为 j，前缀中小于等于当前值的数量为 query(rank)，那么大于当前值的数量就是：</p><pre>answer += j - query(rank);</pre><h2>3. 离散化</h2><p>原始数值可能很大、为负数或分布稀疏。复制数组排序去重后，用二分查找得到每个数的排名。树状数组只维护排名，不维护原始值。</p><h2>4. 树状数组</h2><pre>int lowbit(int x) { return x &amp; -x; }
+
+void add(int x, int v) {
+  for (; x &lt;= m; x += lowbit(x)) bit[x] += v;
+}
+
+long long query(int x) {
+  long long s = 0;
+  for (; x &gt; 0; x -= lowbit(x)) s += bit[x];
+  return s;
+}</pre><p>每处理一个元素，先查询，再将当前排名加入树状数组。查询必须发生在 add 之前，否则当前元素会被计入前缀。</p><h2>5. 复杂度</h2><ul><li>排序离散化：O(n log n)。</li><li>每个元素一次查询、一次修改：总计 O(n log n)。</li><li>答案最多可能达到 n(n-1)/2，应使用 long long。</li></ul><div class="callout">另一种经典做法是归并排序统计逆序对。树状数组更适合进一步扩展成动态前缀频次统计。</div><p><a class="card-link" href="https://github.com/HITUO/CGPTT" target="_blank" rel="noopener noreferrer">查看 CGPTT 题库 ↗</a></p></section></main><footer class="shell footer"><span>© <span data-year>2026</span> HantKorea</span><a href="/notes/">返回学习中心 ↑</a></footer></body></html>
