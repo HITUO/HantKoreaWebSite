@@ -10,13 +10,13 @@
   const nameInput = $("#guest-name");
   const messageInput = $("#guest-message");
   const charCount = $("#char-count");
-  let newestId = 0;
+  let lastSnapshot = "";
   let adminToken = "";
   let refreshBusy = false;
 
   const escapeText = (value) => String(value ?? "");
   const dateText = (value) => {
-    const date = new Date(value);
+    const date = new Date(String(value || "").replace(" ", "T") + (String(value || "").endsWith("Z") ? "" : "Z"));
     return Number.isNaN(date.getTime()) ? "时间未知" : new Intl.DateTimeFormat("zh-CN", {
       year: "numeric", month: "2-digit", day: "2-digit",
       hour: "2-digit", minute: "2-digit"
@@ -91,11 +91,11 @@
       const data = await response.json();
       if (!response.ok || !data.ok) throw new Error(data.error || "留言服务暂不可用");
       const comments = Array.isArray(data.comments) ? data.comments : [];
-      newestId = comments.reduce((max, item) => Math.max(max, Number(item.id) || 0), newestId);
+      const snapshot = JSON.stringify(comments);
       count.textContent = `共 ${data.total ?? comments.length} 条`;
       status.textContent = "实时更新已连接";
       status.classList.remove("is-error");
-      if (!silent || list.dataset.initialized !== "true" || comments.some((item) => Number(item.id) > Number(list.dataset.newest || 0))) {
+      if (!silent || list.dataset.initialized !== "true" || snapshot !== lastSnapshot) {
         list.replaceChildren();
         if (!comments.length) {
           const empty = document.createElement("div");
@@ -106,7 +106,7 @@
           comments.forEach((comment) => list.append(makeComment(comment)));
         }
         list.dataset.initialized = "true";
-        list.dataset.newest = String(newestId);
+        lastSnapshot = snapshot;
       }
     } catch (error) {
       status.textContent = "暂时无法连接留言服务";
