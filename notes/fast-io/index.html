@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C++ 竞赛 FastIO：fread 快读 — HantKorea</title><meta name="description" content="C++ 竞赛编程 fread 快速输入输出笔记，涵盖缓冲区、EOF、负数、整数类型与输出缓存。"><link rel="canonical" href="https://hantkorea.pages.dev/notes/fast-io/"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/css/portal.css"><script src="/assets/js/portal.js" defer></script></head><body><header class="site-header"><div class="header-inner"><a class="brand" href="/">HANT<span>.</span>KOREA</a><nav class="nav"><a href="/projects/" data-en="Projects">项目</a><a href="/notes/" aria-current="page" data-en="C++ Notes">C++ 学习</a><a href="/#github">GitHub</a></nav><div class="head-actions"><button class="lang">EN</button><button class="menu" aria-label="打开菜单" aria-expanded="false">☰</button></div></div></header><main class="shell"><section class="page-hero"><div class="breadcrumbs"><a href="/">首页</a> / <a href="/notes/">学习笔记</a> / FastIO</div><div class="kicker"><b>C++ TOOLING</b> FAST INPUT / OUTPUT</div><h1 class="page-title">竞赛 FastIO：fread 快读<span class="gradient">.</span></h1><p class="lead">快速输入输出的重点是减少逐字符 I/O 调用，并正确处理 EOF、负数和类型边界。</p></section><section class="section prose"><h2>1. fread 缓冲区</h2><p>fread 一次从标准输入读取一大块数据，程序再从内存缓冲区逐字符取值。这样可以减少频繁调用底层输入函数的开销。</p><pre>namespace FastIO {
+  constexpr int SIZE = 1 &lt;&lt; 16;
+  char buf[SIZE];
+  int idx = 0, len = 0;
+
+  inline int gc() {
+    if (idx == len) {
+      len = fread(buf, 1, SIZE, stdin);
+      idx = 0;
+      if (len == 0) return EOF;
+    }
+    return static_cast&lt;unsigned char&gt;(buf[idx++]);
+  }
+}</pre><h2>2. 读取整数</h2><p>读取时先跳过空白，再识别正负号，最后累积数字。遇到 EOF 应明确退出或返回失败状态，不能把 EOF 当成普通字符继续循环。</p><pre>template&lt;class T&gt;
+bool readInt(T&amp; out) {
+  int c = gc();
+  while (c != EOF &amp;&amp; c &lt;= ' ') c = gc();
+  if (c == EOF) return false;
+
+  bool neg = false;
+  if (c == '-') { neg = true; c = gc(); }
+  T value = 0;
+  while (c &gt;= '0' &amp;&amp; c &lt;= '9') {
+    value = value * 10 + (c - '0');
+    c = gc();
+  }
+  out = neg ? -value : value;
+  return true;
+}</pre><h2>3. 类型边界</h2><ul><li>对于有符号整数，累积过程可能溢出；应确保输入范围适合目标类型。</li><li>最小负数的绝对值可能无法用同类型正数表示，通用模板需要特别处理。</li><li>如果只读取 int / long long，可以写专门版本；泛型版本应明确支持的类型范围。</li><li>不要无条件使用 #define int long long，它会影响标准库接口、重载和类型推导。</li></ul><h2>4. 输出缓冲</h2><p>输出也可以先写入字符数组，缓冲区满时再用 fwrite 一次性写出。程序结束前记得 flush。注意负数输出与 0 的特殊情况。</p><h2>5. 什么时候需要 FastIO？</h2><p>当输入规模很大、标准输入输出成为瓶颈时再考虑使用。大多数普通题目中，ios::sync_with_stdio(false); cin.tie(nullptr); 已经足够清晰。</p><div class="callout">模板应先保证正确性，再考虑极限性能。建议把读写封装、调试输出和题目逻辑分开，避免 FastIO 宏污染整个程序。</div><p><a class="card-link" href="https://github.com/HITUO/CGPTT" target="_blank" rel="noopener noreferrer">在 CGPTT 查看模板库 ↗</a></p></section></main><footer class="shell footer"><span>© <span data-year>2026</span> HantKorea</span><a href="/notes/">返回学习中心 ↑</a></footer></body></html>
