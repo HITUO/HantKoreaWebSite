@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>留言板 — HantKorea</title>
+<meta name="description" content="在 HantKorea 留下你的想法、建议和交流。新留言会自动刷新。">
+<link rel="canonical" href="https://hantkorea.pages.dev/guestbook/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/portal.css">
+<script src="/assets/js/portal.js" defer></script>
+<script src="/assets/js/guestbook.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a><div class="ambient a"></div><div class="ambient b"></div>
+<header class="site-header"><div class="header-inner"><a class="brand" href="/">HANT<span>.</span>KOREA</a>
+<nav class="nav" aria-label="主导航"><a href="/#about">关于</a><a href="/projects/">项目</a><a href="/notes/">C++ 学习</a><a href="/#github">GitHub</a><a href="/luogu/">洛谷</a><a href="/guestbook/" aria-current="page">留言板</a></nav>
+<div class="head-actions"><button class="lang" type="button">EN</button><button class="menu" type="button" aria-label="打开菜单" aria-expanded="false">☰</button></div></div></header>
+<main id="main" class="guestbook-page">
+<section class="shell page-hero"><div class="breadcrumbs"><a href="/">首页</a> / 留言板</div><div class="kicker"><b>06 /</b> COMMUNITY WALL</div>
+<h1 class="page-title">留言与交流<span class="gradient">.</span></h1>
+<p class="lead">欢迎留下你的想法、问题或建议。这里的留言会公开展示，其他访客也能看到并参与交流。</p>
+<div class="guestbook-status"><span class="live-dot"></span><span id="live-status">正在连接留言服务…</span><span class="status-separator">·</span><span id="comment-count">留言加载中</span></div></section>
+<section class="shell guestbook-layout">
+<div class="guestbook-panel">
+<div class="guestbook-panel-head"><div><div class="tag">LEAVE A MESSAGE</div><h2>写下你的留言</h2></div><span class="panel-mark">01</span></div>
+<form id="guestbook-form" class="guestbook-form">
+<label>昵称 <input id="guest-name" name="nickname" maxlength="24" required placeholder="怎么称呼你？" autocomplete="nickname"></label>
+<label>留言内容 <textarea id="guest-message" name="content" maxlength="500" required placeholder="分享想法、建议，或者打个招呼吧…" rows="5"></textarea></label>
+<div class="form-meta"><span>最多 500 字 · 请保持友善</span><span id="char-count">0 / 500</span></div>
+<div class="honeypot" aria-hidden="true"><label>请勿填写<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn primary submit-message" type="submit" id="submit-message">发布留言 ↗</button>
+<p class="form-feedback" id="form-feedback" role="status" aria-live="polite">发布后所有访客都可以看到你的留言。</p>
+</form></div>
+<div class="guestbook-feed-panel">
+<div class="feed-heading"><div><div class="tag">PUBLIC DISCUSSION</div><h2>最新留言</h2></div><button class="quiet-action" id="refresh-comments" type="button">↻ 刷新</button></div>
+<div class="feed-note">自动刷新 · 大约每 8 秒检查一次新留言</div>
+<div id="comment-list" class="comment-list" aria-live="polite"><div class="empty-state">正在加载留言…</div></div>
+</div></section>
+<section class="shell admin-area"><details class="admin-details"><summary>站长管理入口</summary><div class="admin-box"><p class="hint">仅站长可见的管理操作。管理令牌由站长在 Cloudflare 环境变量中设置，不会公开在网页源代码里。</p>
+<div class="admin-login"><label for="admin-token">管理员令牌</label><input id="admin-token" type="password" autocomplete="current-password" placeholder="输入 Cloudflare 中设置的 ADMIN_TOKEN"><button class="quiet-action" id="admin-login" type="button">验证</button><button class="quiet-action" id="admin-logout" type="button" hidden>退出管理</button></div><p id="admin-status" class="form-feedback" role="status"></p></div></details></section>
+</main>
+<footer class="shell footer"><span>© <span data-year>2026</span> HantKorea · Stay curious. Keep creating.</span><span><a href="https://github.com/HITUO/HantKoreaWebSite">网站源码</a> · HTML / CSS / JS</span></footer>
+</body></html>
