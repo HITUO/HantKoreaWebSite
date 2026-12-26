@@ -6,6 +6,7 @@ HantKorea 的个人作品集与学习门户，使用原生 HTML、CSS、JavaScri
 
 - 首页：个人介绍、GitHub 头像、精选项目、GitHub 公开活动与仓库列表
 - 项目中心：SKYBOUND、CGPTT 与网站项目
+- 洛谷个人主页：关联 UID 1109082，提供个人主页、提交记录与训练入口
 - SKYBOUND 独立项目介绍页
 - CGPTT 独立项目介绍页
 - C++ 学习中心：线段树、逆序对、FastIO 等学习笔记
@@ -37,10 +38,17 @@ HantKorea 的个人作品集与学习门户，使用原生 HTML、CSS、JavaScri
 ## 目录
 
 - index.html
-- projects/index.html、projects/skybound.html、projects/cgptt.html
-- notes/index.html、notes/segment-tree.html、notes/inversions.html、notes/fast-io.html
+- projects/index.html、projects/skybound/index.html、projects/cgptt/index.html、luogu/index.html
+- notes/index.html、notes/segment-tree/index.html、notes/inversions/index.html、notes/fast-io/index.html
 - assets/css/portal.css、assets/js/portal.js
 - sitemap.xml、robots.txt、404.html、favicon.svg、LICENSE
+
+## Luogu profile
+
+- Profile: https://www.luogu.com.cn/user/1109082
+- UID: 1109082
+- The site links to the public profile and submission list; it does not request Luogu credentials or store account tokens.
+- Live ranking / solved-count values are not hard-coded, so the site never displays stale or invented statistics.
 
 ## Profile image
 
